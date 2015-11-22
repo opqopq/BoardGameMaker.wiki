@@ -7,9 +7,9 @@ The documentation is layout as follow:
 
 1.  [A general presentation of the tool](Board-Game-Maker-Presentation):
 2.  Then one page for each screen of BGM:
-  * [Main Screen] Deck
-  * [Designer Screen] Designer
-  * [Settings Screen] Settings
+  * [Main Screen](Deck)
+  * [Designer Screen](Designer)
+  * [Settings Screen](Settings)
 
 3. [An On-going to do list](To-Do-List)
 
