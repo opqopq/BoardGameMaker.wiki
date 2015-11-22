@@ -8,3 +8,12 @@ The documentation is layout as follow:
 1.  A general presentation of the tools
 2.  Then one page for each screen of BGM
 3. An on-going To Do List
+
+
+Currently, the tools is alpha software. It is mainly lacking the following:
+* Extensive Test on Mac & Windows
+* Proper packaging
+* Comprehensive documentation
+
+You can help through contribution, e-mail & any kind words :) 
+
