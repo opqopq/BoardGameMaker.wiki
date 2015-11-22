@@ -24,6 +24,50 @@ Some templates are already included, like several Dice Template (allowing creati
 
 You'll find below a serie of screencast highlighting the most important features of the tools:
 
+* Lesson 1: Creating a Dual Printing ready PDF from a series of standard Playing Card
+http://screencast.com/t/iFUcKJiYQnlS
+
+In this lesson, we will create a dual printing PDF from a serie of png file.
+We have 54 pictures for the front, all in a folder, and a picture for the back. 
+The results will be a PDF of 9 cards/page (standard size).
+
+
+* Lesson 2: Customizing Format before printing
+http://screencast.com/t/TabjEoOJV
+
+
+In this lesson, we will simply change the ouput format of the card, to create a different PDF. Here, we make smaller card, so that more card can be found on pages.
+
+
+* Lesson 3: Changing quantity with CSV
+http://screencast.com/t/8fDamY2Pf
+
+Here, in this lesson, we will directly edit CSV file made from our last lesson to simply duplicate the deck size (twice each card)
+
+
+
+* Lesson 4: Customizing Layout
+http://screencast.com/t/WF91sjuV5did
+
+In this lesson, we will use the layout manager to create 2 big sized card and arrange the global layout, card by card.
+
+
+* Lesson 5: a simple Template
+http://screencast.com/t/cgKGsksrS
+
+
+Now we enter the more interesting features of BGM.
+We will create a really simple template to simulate playing cards.
+We have 4 pictures, displaying the 4 cards colors (spaces, heart,....)
+The result is a yellow border card, with the color & rank, as text. 
+
+Only one issue: the color of the text is white and does not match the color of the card. Let wait for next lesson for that !
+
+* Lesson 6: Advanced Template Feature (KV File)
+http://screencast.com/t/zHagyXSOBF
+
+In here, we will edit the template file (KV file) in order to make sure that the text color match the color of the card
+
 ## Main Issues:
 
 The software is hardly packaged at all.
@@ -58,83 +102,3 @@ http://opqopq.github.io/BoardGameMaker/
 Hope you can find it useful
 
 --OPQ
-
-unzip, enter BGM folder and start bgm.exe
-It should prompt you for a game folder, containing your pictures & project. Set it, close & relaunch bgm.exe
-1  Thumb up tip Hide
-Last edited Fri Nov 20, 2015 5:11 am (Total Number of Edits: 1)
- Posted Thu Nov 19, 2015 9:32 am
-Add a Roll QuickReply QuickQuote Reply Quote Edit Delete
-Olivier POYEN
-(opqopq)
-flag	msg	tools
-Hi All,
-
-I created a sample of screencast to display main functionnalities of BoardGameMaker. 
-See the different links below, detailled one by one
-
-
-Lesson 1: Creating a Dual Printing ready PDF from a series of standard Playing Card
-http://screencast.com/t/iFUcKJiYQnlS
-
-In this lesson, we will create a dual printing PDF from a serie of png file.
-We have 54 pictures for the front, all in a folder, and a picture for the back. 
-The results will be a PDF of 9 cards/page (standard size).
-1  Thumb up tip Hide
- Posted Fri Nov 20, 2015 3:46 am
-Add a Roll QuickReply QuickQuote Reply Quote Edit Delete
-Olivier POYEN
-(opqopq)
-flag	msg	tools
-Lesson 2: Customizing Format before printing
-http://screencast.com/t/TabjEoOJV
-
-
-In this lesson, we will simply change the ouput format of the card, to create a different PDF. Here, we make smaller card, so that more card can be found on pages.
-  Thumb up tip Hide
- Posted Fri Nov 20, 2015 3:50 am
-Add a Roll QuickReply QuickQuote Reply Quote Edit Delete
-Olivier POYEN
-(opqopq)
-flag	msg	tools
-Lesson 3: Changing quantity with CSV
-http://screencast.com/t/8fDamY2Pf
-
-
-Here, in this lesson, we will directly edit CSV file made from our last lesson to simply duplicate the deck size (twice each card)
-  Thumb up tip Hide
- Posted Fri Nov 20, 2015 3:52 am
-Add a Roll QuickReply QuickQuote Reply Quote Edit Delete
-Olivier POYEN
-(opqopq)
-flag	msg	tools
-Lesson 4: Customizing Layout
-http://screencast.com/t/WF91sjuV5did
-
-In this lesson, we will use the layout manager to create 2 big sized card and arrange the global layout, card by card.
-  Thumb up tip Hide
- Posted Fri Nov 20, 2015 3:56 am
-Add a Roll QuickReply QuickQuote Reply Quote Edit Delete
-Olivier POYEN
-(opqopq)
-flag	msg	tools
-Lesson 5: a simple Template
-http://screencast.com/t/cgKGsksrS
-
-
-Now we entere the more interesting features of BGM.
-We will create a really simple template to simulate playing cards.
-We have 4 pictures, displaying the 4 cards colors (spaces, heart,....)
-The result is a yellow border card, with the color & rank, as text. 
-
-Only one issue: the color of the text is white and does not match the color of the card. Let wait for next lesson for that !
-  Thumb up tip Hide
- Posted Fri Nov 20, 2015 3:58 am
-Add a Roll QuickReply QuickQuote Reply Quote Edit Delete
-Olivier POYEN
-(opqopq)
-flag	msg	tools
-Lesson 6: Advanced Template Feature (KV File)
-http://screencast.com/t/zHagyXSOBF
-
-In here, we will edit the template file (KV file) in order to make sure that the text color match the color of the card
