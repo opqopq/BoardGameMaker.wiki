@@ -1,4 +1,4 @@
-### BaseField
+## BaseField
 
 All Fields from BGM inherit from BaseField. They all share the following attributes:
 ### Position & Size Attributes:
@@ -7,99 +7,58 @@ All Fields from BGM inherit from BaseField. They all share the following attribu
 * width, height, size = (width,height)
 * size_hint: a ratio of size of the template. This is automaticly computed by the Designer
 * z: Define the order at which the Field is drawned on the template. The bigger z is, the latter is will be dran, meaning it will be rawn above other Fields of the same template.
+* angle: rotate the Field by angle degree. Default to 0
 
-    # Shown is false when we don't want the template params to be showed in the deck panel
-    editable = BooleanProperty(True)
-    # True if we are in designer mode. If yes, I'm movable/scalable & rotatable
-    designed = BooleanProperty(False)
+### Generic parameters for Field
 
-    #angle of rotation, centered on my center
-    angle = NumericProperty(0)
-    bg_color= ListProperty([0, 0, 0, 0])
-    name = StringProperty()
-    #Attributes that are only used in designed mode
-    attrs=OrderedDict([
-            ("name",TextEditor), ('x', MetricEditor), ('y', MetricEditor), ('z', AdvancedIntEditor), ('width', MetricEditor),('height',MetricEditor), ('size_hint', SizeHintEditor), ('pos_hint', PosHintEditor),
-            ('opacity', AdvancedRangeEditor), ('angle',AdvancedIntEditor), ('bg_color',ColorEditor),('editable', BooleanEditor), ('printed', BooleanEditor), ('default_attr', ChoiceEditor), ("styles", StyleEditor)
-    ])
-    #Default Attr is the name of the attribute that souhld be editable in the deck editor (vs all in designer). Several one, if a list
-    default_attr = ""
-    #List of attr name for this class that should not be exported from designer
-    not_exported = ['template', "directives", "code_behind", 'sel_radius', 'cls',
-                    'focus','focused', 'width','height','parent','designed','children',
-                    'selected','right','border_point','hovered', 'top','center','center_x','center_y','x','y',
-                    'texture', 'texture_size', 'Type', 'size_hint_x','size_hint_y',
-                    #Stuff from contextnehavior
-                    '_requested_keyboard','keyboard','_keyboard',
-                    ]
+* editable: if False, Field won't be editable in Deck Screen. default to True
+* name: name of the Field. Useful for advanced usage in template file but also needed if you want to edit it in Deck screen.
+* printed: if False then the Field will be removed from the PDF creation. default to True
+* default_attr: default_attr is the name of the attribute that should be editable in the deck editor (vs all in designer).
+* vars: a dictionnary used for easier display of the template as a widget. In template File, just add some entry into vars (attrName, Editor) to have the desired entry in Deck Widget Tree
 
-    #This one are used for easier display of the template as a widget
-    #In KV File, just add some entry into vars (attrName, Editor) to have the desired entry in Deck Widget Tree
-    vars = DictProperty()
+### Graphical Parameter
+* bg_color: color that will paint the whole rectangle background of the Field. default to transparent black
+* opacity: opacity of the field, on a range of 0 to 1. 0 is transparent.
 
-    #Styles: dynaic list of appliyed style. .KLass kv file rules
-    styles = ListProperty()
+## TextField
 
-    #Black list: as params, this set aggregats the not_exported info from base classes
-    black_list = set(not_exported)
+## Specific parameter
+* text
+*    autofit = BooleanProperty(False)
+*    multiline = BooleanProperty(True)
+* font
+* font_size
+* bold
+* italic
+* markup
+*    max_font_size = NumericProperty()
+*    min_font_size = NumericProperty()
+* padding_x, padding_y
+*    font_color = ListProperty([1,1,1,1])
+*    halign_values = ['left','center','right','justify']
+*    valign_values = ['bottom','middle','top']
+* default_attr = "text"
+* font = ListProperty(['DroidSans.ttf', 8,False, False])
 
-    #Menu is an ordered dict  listing which attributes needs to be in which sub tree for editors
-    #_menu work for current instance
-    # menu aggregate parent info
-    _menu = OrderedDict([('Object',['name','editable','printed','default_attr']),("Shape",['x','y','z','width','height','size_hint', 'pos_hint','opacity','angle','bg_color'])])
+## ImageField
 
-    Type = 'Field'
+### Specific Parameter
+* source
+* allow_stretch`
+* keep_ratio
+* default_attr = 'source'
+* source_filters = ['*.jpg','*.gif','*.jpeg','*.bmp','*.png']
 
-    #place to hold all kv codes from designeer
-    code_behind = DictProperty()
-
-    #Includes all the directives, like import or set.
-    directives = ListProperty()
-
-    #Pointer to the template we are part of. easier for evaluating context of a template
-    template = ObjectProperty()
-
-    #Boolean to remove field right beffore printing.
-    printed = BooleanProperty(True)
-
-class TextField(Label, FloatField):
-    autofit = BooleanProperty(False)
-    multiline = BooleanProperty(True)
-    max_font_size = NumericProperty()
-    min_font_size = NumericProperty()
-    font_color = ListProperty([1,1,1,1])
-    halign_values = ['left','center','right','justify']
-    valign_values = ['bottom','middle','top']
-    attrs = OrderedDict([
-        ('text', RichTextEditor), ('autofit', BooleanEditor), ('multiline', BooleanEditor),
-        ('font_color', ColorEditor),
-        ('halign',ChoiceEditor), ('valign', ChoiceEditor),
-        ('font', FontChoiceEditor) , ('markup', BooleanEditor),
-        ('max_font_size', IntEditor), ('min_font_size', IntEditor),
-        ('padding_x', IntEditor), ('padding_y', IntEditor)
-    ])
-    # ('font_size', IntEditor), ('font_name', FontChoiceEditor), ('bold', BooleanEditor),  ('italic', BooleanEditor)])
-    default_attr = "text"
-
-    not_exported = ['static_font_size', 'font', 'text_size', '_single_line_text', 'max_lines']
-    font = ListProperty(['DroidSans.ttf', 8,False, False])
-
-class ImageField(Image, FloatField):
-    attrs = OrderedDict([('source', FileEditor), ('allow_stretch', BooleanEditor), ('keep_ratio', BooleanEditor)])
-    not_exported = ['image_ratio', 'texture', 'norm_image_size', 'scale', 'texture_size']
-    default_attr = 'source'
-    source_filters = ['*.jpg','*.gif','*.jpeg','*.bmp','*.png']
-
-class RepeatField(FloatField):
-    """x_func & y_func recognize row,col & index variable. They should emit a pos_hint value (between 0 & 1) that will be added to the current pos_hint"""
-    allow_stretch = BooleanProperty(True)
-    keep_ratio = BooleanProperty(False)
-    count = NumericProperty(1)
-    images= DictProperty()
-    orientation = StringProperty('lr-tb')
-    orientation_values = ['lr-tb','tb-lr','bt-lr','lr-bt', 'random']
-    x_func = StringProperty()
-    y_func = StringProperty()
+## RepeatField
+* """x_func & y_func recognize row,col & index variable. They should emit a pos_hint value (between 0 & 1) that will be added to the current pos_hint"""
+* allow_stretch = BooleanProperty(True)
+* keep_ratio = BooleanProperty(False)
+* count = NumericProperty(1)
+* images= DictProperty()
+* orientation = StringProperty('lr-tb'): orientation_values = ['lr-tb','tb-lr','bt-lr','lr-bt', 'random']
+* x_func = StringProperty()
+* y_func = StringProperty()
     target_ratio = ListProperty([1,1])
     angle_step = NumericProperty()
 
