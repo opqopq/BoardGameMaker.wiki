@@ -1,8 +1,7 @@
-``
+
 class BaseField(FocusBehavior):
     """Element class represent any component of a template (fields, font, transformation....)"""
-    __metaclass__ = MetaField
-    skip_designer = True
+
 
     selected = BooleanProperty(False)
     z = NumericProperty(0)
