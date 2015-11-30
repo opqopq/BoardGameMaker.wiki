@@ -14,8 +14,8 @@ This page contains a brief introduction to the software & several screencasts on
   * [Script Screen](Script)
   * [Console Screen](Console)
   * [Settings Screen](Settings)
-
-3. [An On-going to do list](To-Do-List)
+3. [A Reference of the existing Fields that can be added to a template](Fields)
+4. [An On-going to do list](To-Do-List)
 
 
 Currently, the tools is alpha software. It is mainly lacking the following:
