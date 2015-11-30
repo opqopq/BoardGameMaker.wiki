@@ -1,6 +1,5 @@
-
+`
 class BaseField(FocusBehavior):
-    """Element class represent any component of a template (fields, font, transformation....)"""
 
 
     selected = BooleanProperty(False)
@@ -253,3 +252,4 @@ class EffectField(EffectWidget, LinkedField):
     attrs = {'effects': EffectsEditor}
     default_attr = 'effects'
 
+`
