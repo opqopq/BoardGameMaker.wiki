@@ -11,80 +11,82 @@ All Fields from BGM inherit from BaseField. They all share the following attribu
 
 ### Generic parameters for Field
 
-* editable: if False, Field won't be editable in Deck Screen. default to True
-* name: name of the Field. Useful for advanced usage in template file but also needed if you want to edit it in Deck screen.
-* printed: if False then the Field will be removed from the PDF creation. default to True
-* default_attr: default_attr is the name of the attribute that should be editable in the deck editor (vs all in designer).
-* vars: a dictionnary used for easier display of the template as a widget. In template File, just add some entry into vars (attrName, Editor) to have the desired entry in Deck Widget Tree
+* _editable_: if False, Field won't be editable in Deck Screen. default to True
+* _name_: name of the Field. Useful for advanced usage in template file but also needed if you want to edit it in Deck screen.
+* _printed_: if False then the Field will be removed from the PDF creation. default to True
+* _default_attr_: default_attr is the name of the attribute that should be editable in the deck editor (vs all in designer).
+* _vars_: a dictionnary used for easier display of the template as a widget. In template File, just add some entry into vars (attrName, Editor) to have the desired entry in Deck Widget Tree
 
 ### Graphical Parameter
-* bg_color: color that will paint the whole rectangle background of the Field. default to transparent black
-* opacity: opacity of the field, on a range of 0 to 1. 0 is transparent.
+* _bg_color_: color in rgba format (where each component is between 0 and 1)  that will paint the whole rectangle background of the Field. default to transparent black: 0,0,0,0
+* _opacity_: opacity of the field, on a range of 0 to 1. 0 is transparent.
 
 ## TextField
 
-A Field whose purpose is to display some text.
+A Field whose purpose is to display some text
+
 ### Specific parameter
-* text
-*    autofit = BooleanProperty(False)
-*    multiline = BooleanProperty(True)
+* _text_ : text displayed by the field. Accept unicode.
+* _autofit_: auto growth the font_size, within the boundary of max_font_size/min_font_size, to cover the maximum Field space
+* _multiline_: set to False if you the text to be put on one_line. Automaticly set to False when autofit becomes True
 * font
-* font_size
-* bold
-* italic
-* markup
-*    max_font_size = NumericProperty()
-*    min_font_size = NumericProperty()
-* padding_x, padding_y
-*    font_color = ListProperty([1,1,1,1])
-*    halign_values = ['left','center','right','justify']
-*    valign_values = ['bottom','middle','top']
-* default_attr = "text"
-* font = ListProperty(['DroidSans.ttf', 8,False, False])
+* _font_size_: size of the font
+* _bold_: set to True if you want the bold font to be used for your text
+* _italic_: set to True if you want the Italic font to be used for your text
+* _markup_: if True, then BG Markup are interpreted. See :[Kivy Reference](http://kivy.org/docs/api-kivy.core.text.markup.html)
+* _max_font_size_: Maximum font_size when autofit is set to True
+* _min_font_size_: Minimum font_size when autofit is set to True
+* _padding_x_, _padding_y_: pixel padding for text
+* _font_color_: color of the text. Can be either a name ('red','blue') or a list in RGBA format. Default to white: 1,1,1,1
+* _halign_: Text Horizontal alignement: can be one of ['left','center','right','justify']
+* _valign_: Text vertical alignement: can be one of ['bottom','middle','top']
+* _default_attr_: "text"
+* font: a list detailling path to TTF file, font_size, bold & italic. Default to: ['DroidSans.ttf', 8,False, False]
 
 ## ImageField
 
 A Field whose purpose is to display an Image.
+
 ### Specific Parameter
-* source
-* allow_stretch`
-* keep_ratio
-* default_attr = 'source'
-* source_filters = ['*.jpg','*.gif','*.jpeg','*.bmp','*.png']
-
-## RepeatField
-
-A Field whose purpose is to repeatidly display one or more image, in cycle. Position can be grid-like or random based.
-### Specific parameter
-* """x_func & y_func recognize row,col & index variable. They should emit a pos_hint value (between 0 & 1) that will be added to the current pos_hint"""
-* allow_stretch = BooleanProperty(True)
-* keep_ratio = BooleanProperty(False)
-* count = NumericProperty(1)
-* images= DictProperty()
-* orientation = StringProperty('lr-tb'): orientation_values = ['lr-tb','tb-lr','bt-lr','lr-bt', 'random']
-* x_func = StringProperty()
-* y_func = StringProperty()
-    target_ratio = ListProperty([1,1])
-    angle_step = NumericProperty()
-
-## ColorField
-
-Display a color in the field rectangle.
-### Specific parameter:
-*    rgba=ListProperty((1,1,1,1))
- *   default_attr = 'rgba'
+* _source_: Path of the image. Can be relative to either the GAMEPATH or the path of the template.kv file, once saved.
+* _allow_stretch_: set to True if you want the picture to growth within the Field area
+* _keep_ratio_: set to False if picture is to growth without respecting its initial ratio
+* _default_attr_: 'source'
 
 ## ImgChoiceField
  
 This widget will display an image base on a choice, helds in choices dict.
+It allows the user, in the Deck Screen, to only select a name in a combo widget to display a picture.
 
 ### Specific Parameter
-*    choices = DictProperty()
-* keep_ratio
-* allow_stretch
-*    default_attr = 'selection'
-*    selection = StringProperty()
- 
+* _choices_: dictionnary with all pictures mapping. Map a name with a path.
+* _keep_ratio_: same as ImageField
+* _allow_stretch_: same ias ImageField
+* _default_attr_: 'selection'
+* _selection_: name of the current & default selection 
+
+## RepeatField
+
+A Field whose purpose is to repeatidly display one or more image, in cycle. Position can be grid-like or random based.
+
+### Specific parameter
+* _x_func_ & _y_func_: fonction that will be interpreted beforce placing each repeated image. They take in input the following variables: row,col & index (index of the repeated images). They should emit a pos_hint value (between 0 & 1) that will be added to the current pos_hint
+* _allow_stretch_: same as ImageField
+* _keep_ratio_: same as ImageField
+* _count_: Number of pictures to display. Default to 1
+* _images_: Dictionnary of images to display. RepeatField will cycle in this dictionnary
+* _orientation_: orientation of the repeat images. Can be one of: ['lr-tb','tb-lr','bt-lr','lr-bt', 'random']. Default to 'lr-tb'
+* _target_ratio_: space that should take the repeated image, in proportion relative to template. default to (1,1) (which means 100% width/100% height)
+* _angle_step_: step angle in degree that will be added to each repeted images angle
+
+## ColorField
+
+Display a color in the field area.
+
+### Specific parameter:
+*  _rgba_: color that will be displayed. Can be either named or in RGBA format. Default to white: (1,1,1,1)
+* _default_attr_: 'rgba'
+
 ## ColorChoiceField
 
 This widget will display an image base on a choice, helds in choices dict
