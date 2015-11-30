@@ -6,6 +6,7 @@ Its main purpose is to store BGM related documentation & template examples.
 The documentation is layout as follow:
 
 1.  [A general presentation of the tool](Board-Game-Maker-Presentation):
+This page contains a brief introduction to the software & several screencasts on how it works
 2.  Then one page for each screen of BGM:
   * [Main Screen](Deck)
   * [Designer Screen](Designer)
