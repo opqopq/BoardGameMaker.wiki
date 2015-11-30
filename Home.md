@@ -9,6 +9,9 @@ The documentation is layout as follow:
 2.  Then one page for each screen of BGM:
   * [Main Screen](Deck)
   * [Designer Screen](Designer)
+  * [Layout Screen](Layout)
+  * [Script Screen](Script)
+  * [Console Screen](Console)
   * [Settings Screen](Settings)
 
 3. [An On-going to do list](To-Do-List)
