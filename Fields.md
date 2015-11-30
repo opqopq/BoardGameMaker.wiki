@@ -1,13 +1,14 @@
 ## BaseField
 
 All Fields from BGM inherit from BaseField. They all share the following attributes:
+
 ### Position & Size Attributes:
-* x,y, pos=(x,y): defining the postion of the Field, relative to the tempalte bottom left
-* right, top: respectivly the right & the top of the Field
-* width, height, size = (width,height)
-* size_hint: a ratio of size of the template. This is automaticly computed by the Designer
-* z: Define the order at which the Field is drawned on the template. The bigger z is, the latter is will be dran, meaning it will be rawn above other Fields of the same template.
-* angle: rotate the Field by angle degree. Default to 0
+* _x_,_y_, _pos_=(x,y): defining the postion of the Field, relative to the tempalte bottom left
+* _right_, _top_: respectivly the right & the top of the Field
+* _width_, _height_, _size_ = (width,height): the size of the object. Can be either save as number for pixels or as centimeter. For exemple: width: cm(5) # means 5 centimeters. Default to 100 pixels
+* _size_hint_: a ratio of size of the template. This is automaticly computed by the Designer
+* _z_: Define the order at which the Field is drawned on the template. The bigger z is, the latter is will be dran, meaning it will be rawn above other Fields of the same template.
+* _angle_: rotate the Field by angle degree. Default to 0
 
 ### Generic parameters for Field
 
