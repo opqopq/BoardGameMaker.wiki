@@ -8,6 +8,7 @@ The documentation is layout as follow:
 1.  [A general presentation of the tool](Board-Game-Maker-Presentation):
 This page contains a brief introduction to the software & several screencasts on how it works
 1. [A page on the concept used in tools for layout, pdf creation & templating](Concepts)
+1. [ A Screenshoots Gallery](Screenshoots)
 1.  Then one page for each screen of BGM:
   * [Main Screen](Deck)
   * [Designer Screen](Designer)
