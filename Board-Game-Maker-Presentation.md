@@ -1,17 +1,18 @@
 # BoardGameMaker
 
 
-Current Status: alpha Software
-Technical Requirement: Kivy 1.9+, reportlab, xlrd, openpyxl, pillow
+**Current Status**: alpha Software  
+**Technical Requirement**: Kivy 1.9+, reportlab, xlrd, openpyxl, pillow  
+
 
 
 ### Screenshot
 Main screen ![Main µScreen](https://raw.githubusercontent.com/opqopq/BoardGameMaker/master/img/main_screen.png)
 ## Presentation:
 
-BoardGameMaker (BGM) is a tools whose main purpose are:
-1) laying out image to create PDF either automaticaly or manually
-2) creating and using template in order to generate image to be print in your PDF
+BoardGameMaker (BGM) is a tool whose main purposes are:  
+1) laying out image to create PDF either automaticaly or manually  
+2) creating and using template in order to generate image to be print in your PDF  
 
 ### Layout fonction:
 BGM primary function is to stack several pictures together and create PDF file ready for print, able to position cards & background for dual printing. It can also export & import full deck of card to XLS/CSV file.
