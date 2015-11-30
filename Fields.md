@@ -1,9 +1,13 @@
-`
-class BaseField(FocusBehavior):
+### BaseField
 
+All Fields from BGM inherit from BaseField. They all share the following attributes:
+### Position & Size Attributes:
+* x,y, pos=(x,y): defining the postion of the Field, relative to the tempalte bottom left
+* right, top: respectivly the right & the top of the Field
+* width, height, size = (width,height)
+* size_hint: a ratio of size of the template. This is automaticly computed by the Designer
+* z: Define the order at which the Field is drawned on the template. The bigger z is, the latter is will be dran, meaning it will be rawn above other Fields of the same template.
 
-    selected = BooleanProperty(False)
-    z = NumericProperty(0)
     # Shown is false when we don't want the template params to be showed in the deck panel
     editable = BooleanProperty(True)
     # True if we are in designer mode. If yes, I'm movable/scalable & rotatable
