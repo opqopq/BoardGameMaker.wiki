@@ -2,7 +2,7 @@
 
 
 Current Status: alpha Software
-Technical Requirement: Kivy 1.9+, reportlab, xlr, openpyxl, pillow
+Technical Requirement: Kivy 1.9+, reportlab, xlrd, openpyxl, pillow
 
 ## Presentation:
 
@@ -93,7 +93,7 @@ You may have to go to your security preferences and allows for unsigned applicat
 
 ## Technical Requirement (when pulling code):
 
-Requirement: Kivy 1.9, Reportlab, Pillow, openpyxl, xlr
+Requirement: Kivy 1.9, Reportlab, Pillow, openpyxl, xlrd
 
 
 http://opqopq.github.io/BoardGameMaker/
