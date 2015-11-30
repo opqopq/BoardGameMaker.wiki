@@ -23,7 +23,8 @@ All Fields from BGM inherit from BaseField. They all share the following attribu
 
 ## TextField
 
-## Specific parameter
+A Field whose purpose is to display some text.
+### Specific parameter
 * text
 *    autofit = BooleanProperty(False)
 *    multiline = BooleanProperty(True)
@@ -43,6 +44,7 @@ All Fields from BGM inherit from BaseField. They all share the following attribu
 
 ## ImageField
 
+A Field whose purpose is to display an Image.
 ### Specific Parameter
 * source
 * allow_stretch`
@@ -51,6 +53,9 @@ All Fields from BGM inherit from BaseField. They all share the following attribu
 * source_filters = ['*.jpg','*.gif','*.jpeg','*.bmp','*.png']
 
 ## RepeatField
+
+A Field whose purpose is to repeatidly display one or more image, in cycle. Position can be grid-like or random based.
+### Specific parameter
 * """x_func & y_func recognize row,col & index variable. They should emit a pos_hint value (between 0 & 1) that will be added to the current pos_hint"""
 * allow_stretch = BooleanProperty(True)
 * keep_ratio = BooleanProperty(False)
@@ -62,157 +67,140 @@ All Fields from BGM inherit from BaseField. They all share the following attribu
     target_ratio = ListProperty([1,1])
     angle_step = NumericProperty()
 
+## ColorField
 
-class ColorField(Field):
-    "Display a color on a rectangle"
-    rgba=ListProperty((1,1,1,1))
-    attrs={'rgba': ColorEditor}
-    default_attr = 'rgba'
+Display a color in the field rectangle.
+### Specific parameter:
+*    rgba=ListProperty((1,1,1,1))
+ *   default_attr = 'rgba'
 
-
-class ImgChoiceField(Image, FloatField):
-    "This widget will display an image base on a choice, helds in choices dict"
-    choices = DictProperty()
-    attrs = OrderedDict([('selection',ImgOptionEditor),('choices', ImageChoiceEditor),('allow_stretch', BooleanEditor), ('keep_ratio', BooleanEditor)])
-    default_attr = 'selection'
-    not_exported = ['image_ratio','texture', 'norm_image_size', 'scale','selection_values','source']
-    selection = StringProperty()
+## ImgChoiceField
  
+This widget will display an image base on a choice, helds in choices dict.
 
-class ColorChoiceField(Field):
-    "This widget will display an image base on a choice, helds in choices dict"
-    choices = DictProperty()
-    attrs = OrderedDict([('selection', ColorOptionEditor),('choices', ColorChoiceEditor)])
-    default_attr = 'selection'
-    not_exported = ['selection_values', 'rgba']
-    selection = StringProperty()
-    selection_values = ListProperty()
-    rgba=ListProperty((1,1,1,1))
+### Specific Parameter
+*    choices = DictProperty()
+* keep_ratio
+* allow_stretch
+*    default_attr = 'selection'
+*    selection = StringProperty()
+ 
+## ColorChoiceField
 
-class SymbolField(SymbolLabel, FloatField):
-    source=StringProperty()
-    default_attr = 'text'
+This widget will display an image base on a choice, helds in choices dict
 
-class SubImageField(Field):
-    default_attr = 'dimension'
-    attrs = {"dimension": SubImageEditor}
-    #Dimension is: source, x, y, width, height
-    dimension = ListProperty(["", 0, 0, 1, 1])
+## Specific parameters
+*    choices = DictProperty()
+*    default_attr = 'selection'
+*    selection = StringProperty()
 
+## class SymbolField(SymbolLabel, FloatField):
+*    source=StringProperty()
+*    default_attr = 'text'
 
-class TransfoField(Field):#, Image):
-    "Transform an image file thourgh different methods registered in img_xfos.py"
-    default_attr = 'src'
-    not_exported = ['texture', 'Image', 'norm_image_size']
-   src = ObjectProperty()
-    xfos = ListProperty()
-
-class SvgField(Field):
-    source = StringProperty()
-    source_filters = ['*.svg']
-    attrs = {'source': FileEditor}
-    default_attr = 'source'
+## class SubImageField(Field):
+*    default_attr = 'dimension'
+*    #Dimension is: source, x, y, width, height
+*    dimension = ListProperty(["", 0, 0, 1, 1])
 
 
-class ShapeField(Field):
-    dash_length = NumericProperty()
-    dash_offset = NumericProperty()
-    line_width = NumericProperty(1)
-    line_color = ListProperty([1,1,1,1])
-    cap = StringProperty('round')
-    cap_values = ['round','none','square']
-    joint = StringProperty('round')
-    joint_values = ["none", "miter", "bevel",'round']
-    default_attr = 'line_width'
+## class TransfoField(Field):#, Image):
 
-class SourceShapeField(ShapeField):
-    skip_designer = True
-    source = StringProperty(None)
-    source_filters = ('*.png', '*.jpg', '*.jpeg', '*.gif')
-    texture = ObjectProperty(None, allownone=True)
-    texture_wrap = StringProperty()
-    texture_wrap_values = ['repeat', 'mirrored_repeat', 'clamp_to_edge']
-    attrs = {'source': FileEditor, 'texture_wrap': ChoiceEditor}
-    default_attr = 'source'
+Transform an image file thourgh different methods registered in img_xfos.py
+
+*    default_attr = 'src'
+*   src = ObjectProperty()
+*    xfos = ListProperty()
+
+## class SvgField(Field):
+  *  source = StringProperty()
+  *  default_attr = 'source'
 
 
-class RectangleField(SourceShapeField):
-    #A value of corner radius. Same for all corner. Might evolve to a multiple value later on
-    corner_radius = NumericProperty(0)
-    #inside_border: set to True if you want the border to be drawned inside the rectangle
-    inside_border = BooleanProperty(False)
-    attrs = {'corner_radius': AdvancedIntEditor, 'inside_border': BooleanEditor, 'fg_color': ColorEditor}
-    fg_color = ListProperty([1,1,1,1])
+## class ShapeField(Field):
+This class is virtual: not directly usable. It defines the followings attributes:  
+
+*  dash_length = NumericProperty()
+ *   dash_offset = NumericProperty()
+  *  line_width = NumericProperty(1)
+   * line_color = ListProperty([1,1,1,1])
+   * cap = StringProperty('round')
+   * cap_values = ['round','none','square']
+   * joint = StringProperty('round')
+   * joint_values = ["none", "miter", "bevel",'round']
+   * default_attr = 'line_width'
+
+## class SourceShapeField(ShapeField):
+A ShapeField with an image inside. Virtual Class
+*    source = StringProperty(None)
+ *   source_filters = ('*.png', '*.jpg', '*.jpeg', '*.gif')
+  *  texture = ObjectProperty(None, allownone=True)
+   * texture_wrap = StringProperty()
+   * texture_wrap_values = ['repeat', 'mirrored_repeat', 'clamp_to_edge']
+   * attrs = {'source': FileEditor, 'texture_wrap': ChoiceEditor}
+   * default_attr = 'source'
 
 
-class BorderField(RectangleField):
+## class RectangleField(SourceShapeField):
+ * corner_radius: A value of corner radius. Same for all corner. Might evolve to a multiple value later on.         NumericProperty(0)
+ *   #inside_border: set to True if you want the border to be drawned inside the rectangle
+ *   inside_border = BooleanProperty(False)
+ *   fg_color = ListProperty([1,1,1,1])
+
+
+## class BorderField(RectangleField):
     "Draw 4 lines around parent"
 
-    #Turn Auto COlor to yes if you want the border to adapt its color to the dominant color of it source image
-    auto_color = BooleanProperty(False)
-    attrs={'auto_color': BooleanEditor}
+   * #Turn Auto COlor to yes if you want the border to adapt its color to the dominant color of it source image
+   * auto_color = BooleanProperty(False)
+   
+## class GridField(ShapeField):
+   * cols = NumericProperty(5)
+   * rows = NumericProperty(5)
+   * points = ListProperty()
+   * images = DictProperty()
 
-class GridField(ShapeField):
-    cols = NumericProperty(5)
-    rows = NumericProperty(5)
-    attrs = {'cols': AdvancedIntEditor, 'rows': AdvancedIntEditor, 'images': ImageChoiceEditor}
-    points = ListProperty()
-    images = DictProperty()
+## class EllipseField(SourceShapeField):
+   * angle_start = NumericProperty(0)
+   * angle_end = NumericProperty(360)
+   * fg_color = ListProperty([1,1,1,1])
+   
 
-class EllipseField(SourceShapeField):
-    angle_start = NumericProperty(0)
-    angle_end = NumericProperty(360)
-    fg_color = ListProperty([1,1,1,1])
-    attrs = OrderedDict([('fg_color', ColorEditor), ('angle_start', AdvancedIntEditor), ('angle_end', AdvancedIntEditor)])
-
-
-class WireField(ShapeField):
-    attrs = {'points': PointListEditor}
-    default_attr = 'points'
-    points = ListProperty()
+## class WireField(ShapeField):
+   * default_attr = 'points'
+   * points = ListProperty()
 
 
-class MeshField(SourceShapeField):
-    attrs = {'points': PointListEditor, 'mode': ChoiceEditor}
-    vertices = ListProperty()
-    not_exported = ['vertices']
-    points = ListProperty()
-    mode = StringProperty('triangle_fan')
-    mode_values = 'points', 'line_strip', 'line_loop', 'lines', 'triangle_strip', 'triangle_fan'
+## class MeshField(SourceShapeField):
+   * vertices = ListProperty()
+   * not_exported = ['vertices']
+   * points = ListProperty()
+   * mode = StringProperty('triangle_fan')
+   * mode_values = 'points', 'line_strip', 'line_loop', 'lines', 'triangle_strip', 'triangle_fan'
 
 
-class PolygonField(SourceShapeField):
+## class PolygonField(SourceShapeField):
     #Mesh field with predefined points for regular polygon
-    attrs = {'side': AdvancedIntEditor, 'angle_start': AdvancedIntEditor}
-    side = NumericProperty(4)
-    angle_start = NumericProperty(0)
+   * side = NumericProperty(4)
+   * angle_start = NumericProperty(0)
 
-class BezierField(ShapeField):
+## class BezierField(ShapeField):
     #Unfilled Bezier
-    attrs = {'points': PointListEditor}
-    default_attr = 'points'
-    points = ListProperty()
+   * default_attr = 'points'
+   * points = ListProperty()
 
+## class MaskField(LinkedField):
+     Take a single field and apply a mask based on the source of the mesh
+    
+    * alpha = NumericProperty(1)
 
+*    default_attr = 'points'
+ *   vertices = ListProperty()
+  *  not_exported = ['vertices']
+   * points = ListProperty()
+    * mode = StringProperty('triangle_fan')
+    * mode_values = 'points', 'line_strip', 'line_loop', 'lines', 'triangle_strip', 'triangle_fan'
 
-class MaskField(LinkedField):
-    # Take a single field and apply a mask based on the source of the mesh
-    texture = ObjectProperty(None, allownone=True)
+## class EffectField(EffectWidget, LinkedField):
+   * default_attr = 'effects'
 
-    alpha = NumericProperty(1)
-
-    attrs = {'points': PointListEditor, 'mode': ChoiceEditor}
-    default_attr = 'points'
-    vertices = ListProperty()
-    not_exported = ['vertices']
-    points = ListProperty()
-    mode = StringProperty('triangle_fan')
-    mode_values = 'points', 'line_strip', 'line_loop', 'lines', 'triangle_strip', 'triangle_fan'
-
-
-
-class EffectField(EffectWidget, LinkedField):
-    attrs = {'effects': EffectsEditor}
-    default_attr = 'effects'
-
-`
