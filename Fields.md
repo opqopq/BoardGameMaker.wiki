@@ -90,120 +90,126 @@ Display a color in the field area.
 
 ## ColorChoiceField
 
-This widget will display an image base on a choice, helds in choices dict
+This widget will display a color base on a choice, helds in choices dict.
+Similar to ImageChoiceField, but with color
 
 ## Specific parameters
-*    choices = DictProperty()
-*    default_attr = 'selection'
-*    selection = StringProperty()
+*    _choices_: dictionnary linking name and a color.
+*    _default_attr_ : 'selection'
+*    selection: name of the default or current selection
 
-## class SymbolField(SymbolLabel, FloatField):
-*    source=StringProperty()
-*    default_attr = 'text'
+## SymbolField:
 
-## class SubImageField(Field):
-*    default_attr = 'dimension'
-*    #Dimension is: source, x, y, width, height
-*    dimension = ListProperty(["", 0, 0, 1, 1])
+Status: BETA. Not tested in a long time.
+The SymbolField is a textfield which allows the replacement of certains character or markup with some images. 
 
+*    source:
+*    _default_attr_: 'text'
 
-## class TransfoField(Field):#, Image):
+## SubImageField:
+* _default_attr_: 'dimension'
+* _dimension_: Dimension is a list containing: source of the parent picture, x ratio at which the capures begin, y ratio at which the captures begin, width ratio of the capture, height ratio of the capture
+
+## class TransfoField:
 
 Transform an image file thourgh different methods registered in img_xfos.py
 
-*    default_attr = 'src'
-*   src = ObjectProperty()
-*    xfos = ListProperty()
+* _default_attr_: 'src'
+*  _src_: src is either the path of an image or the name of another Field
+*  _xfos_: list of function name. Each of these take a PIL Image and should emit a PIL Image. Some examples can be found in the img_xfos.py file.
 
-## class SvgField(Field):
-  *  source = StringProperty()
-  *  default_attr = 'source'
+## SvgField:
+
+Just like a ImageField, but load svg
+*  _source_: path of the svg file
+*  _default_attr_ = 'source'
 
 
-## class ShapeField(Field):
+## ShapeField:
+
 This class is virtual: not directly usable. It defines the followings attributes:  
 
-*  dash_length = NumericProperty()
- *   dash_offset = NumericProperty()
-  *  line_width = NumericProperty(1)
-   * line_color = ListProperty([1,1,1,1])
-   * cap = StringProperty('round')
-   * cap_values = ['round','none','square']
-   * joint = StringProperty('round')
-   * joint_values = ["none", "miter", "bevel",'round']
-   * default_attr = 'line_width'
+*  _dash_length_: length of the dash of the line surrounding current shape. Default to 0
+*  _dash_offset_: offset of the dash of the line surrounding current shape. default to 0
+*  _line_width_: Width in pixels of the line surrounding current shape. Default to 1
+* _line_color_: color of the line surrounding current shape. default to White: 1,1,1,1
+For the following one, directly read refreence on kivy site: [Line Refernce](http://kivy.org/docs/api-kivy.graphics.vertex_instructions.html?highlight=line#kivy.graphics.vertex_instructions.Line)
+* cap = StringProperty('round')
+* cap_values = ['round','none','square']
+* joint = StringProperty('round')
+* joint_values = ["none", "miter", "bevel",'round']
+* default_attr = 'line_width'
 
-## class SourceShapeField(ShapeField):
+## SourceShapeField(ShapeField):
 A ShapeField with an image inside. Virtual Class
-*    source = StringProperty(None)
- *   source_filters = ('*.png', '*.jpg', '*.jpeg', '*.gif')
-  *  texture = ObjectProperty(None, allownone=True)
-   * texture_wrap = StringProperty()
-   * texture_wrap_values = ['repeat', 'mirrored_repeat', 'clamp_to_edge']
-   * attrs = {'source': FileEditor, 'texture_wrap': ChoiceEditor}
-   * default_attr = 'source'
+* _source_: source path of the image
+* _texture_wrap_: method used for the image texture beyond its limit. can be one of:['repeat', 'mirrored_repeat', 'clamp_to_edge']
+* _default_attr_ :'source'
 
 
-## class RectangleField(SourceShapeField):
- * corner_radius: A value of corner radius. Same for all corner. Might evolve to a multiple value later on.         NumericProperty(0)
- *   #inside_border: set to True if you want the border to be drawned inside the rectangle
- *   inside_border = BooleanProperty(False)
- *   fg_color = ListProperty([1,1,1,1])
+## RectangleField(SourceShapeField):
+ * corner_radius: A value of corner radius. Same for all corner. Might evolve to a multiple value later on.Default to 0
+ * _inside_border_: set to True if you want the border to be drawned inside the rectangle
+ * _fg_color_: front color of the shape. Needed for any image display. Default to white: 1,1,1,1
 
 
 ## class BorderField(RectangleField):
-    "Draw 4 lines around parent"
+ 
+Basically, it the same as a rectanglefield, but with to auto_color option.
 
-   * #Turn Auto COlor to yes if you want the border to adapt its color to the dominant color of it source image
-   * auto_color = BooleanProperty(False)
+* _auto_color_: set to True if you want the software to automaticly determine the dominant colors in current source and use it for border. See the standup.kv template from library for an example of that
    
-## class GridField(ShapeField):
-   * cols = NumericProperty(5)
-   * rows = NumericProperty(5)
-   * points = ListProperty()
-   * images = DictProperty()
+## GridField(ShapeField):
+Allow the display of a grid of line. At some point, it will be able to also display images in the cell, but it does not works. Insted, use RepeatField.
 
-## class EllipseField(SourceShapeField):
-   * angle_start = NumericProperty(0)
-   * angle_end = NumericProperty(360)
-   * fg_color = ListProperty([1,1,1,1])
-   
+* _cols_ : NumericProperty(5)
+* _rows_ : NumericProperty(5)
+* _images_ : DictProperty()
+
+## EllipseField(SourceShapeField):
+
+An ellipse shape within the Field area. Can contain a picture (source)
+* _angle_start_: start angle for the ellipse. Default to 0
+* _angle_end_: end angle for the ellipse. default to 360.
+* _fg_color_: front color applied to the image. default to white: 1,1,1,1
+
 
 ## class WireField(ShapeField):
+Define a wire within the area
    * default_attr = 'points'
-   * points = ListProperty()
+   * points = list of coordonate ratio for the points (like 0,0,1,0,1,1,0,1,0,0 for a complete border)
 
+## MeshField(SourceShapeField):
+Define a mesh within the area. Mesh can contain a picture (source)
+ * vertices = ListProperty()
+ * points = ListProperty()
+ * mode: mode for the mesh. Can be one of: 'points', 'line_strip', 'line_loop', 'lines', 'triangle_strip', 'triangle_fan'. default to triangle_fan
 
-## class MeshField(SourceShapeField):
-   * vertices = ListProperty()
-   * not_exported = ['vertices']
-   * points = ListProperty()
-   * mode = StringProperty('triangle_fan')
-   * mode_values = 'points', 'line_strip', 'line_loop', 'lines', 'triangle_strip', 'triangle_fan'
+## PolygonField(SourceShapeField):
 
+Mesh field with predefined points for regular polygon
+* _side_: number of side of the regular polygon. default to 4 (square)
+* _angle_start_: start angle within the fiead area
 
-## class PolygonField(SourceShapeField):
-    #Mesh field with predefined points for regular polygon
-   * side = NumericProperty(4)
-   * angle_start = NumericProperty(0)
+## BezierField(ShapeField):
+ Unfilled Bezier shape, similar to WireFrameField
 
-## class BezierField(ShapeField):
-    #Unfilled Bezier
-   * default_attr = 'points'
-   * points = ListProperty()
+ * _default_attr_ = 'points'
+ * _points_ = ListProperty()
 
 ## class MaskField(LinkedField):
-     Take a single field and apply a mask based on the source of the mesh
-    
-    * alpha = NumericProperty(1)
 
+Take a single field and apply a mask based on the source of the mesh
+Status: ALPHA. Does it even work ?   
+  
+* alpha = NumericProperty(1)
 *    default_attr = 'points'
- *   vertices = ListProperty()
-  *  not_exported = ['vertices']
-   * points = ListProperty()
-    * mode = StringProperty('triangle_fan')
-    * mode_values = 'points', 'line_strip', 'line_loop', 'lines', 'triangle_strip', 'triangle_fan'
+*   vertices = ListProperty()
+* points = ListProperty()
+* mode: mesh mode. Simlar to MeshField
 
-## class EffectField(EffectWidget, LinkedField):
-   * default_attr = 'effects'
-
+## EffectField(EffectWidget, LinkedField):
+   
+open gl shader instruction, applied to the image. 
+Status: BETA
+* _default_attr_: 'effects'
