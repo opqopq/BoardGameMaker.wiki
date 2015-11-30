@@ -4,6 +4,9 @@
 Current Status: alpha Software
 Technical Requirement: Kivy 1.9+, reportlab, xlrd, openpyxl, pillow
 
+
+### Screenshot
+Main screen ![Main µScreen](https://raw.githubusercontent.com/opqopq/BoardGameMaker/master/img/main_screen.png)
 ## Presentation:
 
 BoardGameMaker (BGM) is a tools whose main purpose are:
