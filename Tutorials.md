@@ -142,3 +142,32 @@ for color in colors: #looping on all colors definied above
 ENV['stack'].refresh()
 
 ```
+
+
+# Tutorial 2 : A Standard Playing card Deck
+
+Here we copy the template used in the screencast. 
+The only specfic feature of this template is the font_color of the central textfield, which change depending on the color on the card ('red' for heart & diamond, 'black' for spade & club) 
+
+```
+ <Pcards@BGTemplate>:
+
+	BorderField:
+		border_color: 1.00, 1.00, 0.00, 1.00
+		border_width: 4
+		size_hint: (1.0, 1.0)
+
+	ImgChoiceField:
+		selection: "pique"
+		pos_hint: {'y': 0.11, 'x': 0.29}
+		id: color
+		choices: {'pique': 'BGM Examples\\Template\\pique.png', 'carreau': 'BGM Examples\\Template\\carreau.png', 'trefle': 'BGM Examples\\Template\\trefle.png', 'coeur': 'BGM Examples\\Template\\coeur.png'}
+
+	TextField:
+		id: rank
+		autofit: True
+		pos_hint: {'y': 0.52, 'x': 0.29}
+		halign: "center"
+		multiline: False
+		font_color: 'red' if color.selection in ('coeur','carreau') else 'black'
+```
