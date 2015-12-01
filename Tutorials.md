@@ -10,6 +10,8 @@ In this tutorial, we will build a Template & a script for recreate the Rainbow d
 Here is the look of the created image:  
 ![Red image with value 1](http://i.imgur.com/Qo1cXlc.png)
 
+Here a screenshoot of a page on the resulting PDF:  ![Page Result](http://i.imgur.com/9WI7hxF.png)
+
 ## Template Part
 Here is the complete KV file with lots of comments. This KV file has been completely created through the Designer Screeen, except for the comment. 
 
@@ -18,7 +20,6 @@ As you can see, this template define the following fields that can be modified b
 * 'letter' for which a text can be set.
 * 'value' for which a text can be set. It will holds the numeric value of the card  
 
-Here a screenshoot of a page on the resulting PDF:  ![Page Result](http://i.imgur.com/9WI7hxF.png)
 
 
 Rainbow.kv:  
