@@ -113,26 +113,25 @@ We assume that you have a folder name tmp in your GAMEPATH, containing the templ
 rainbow.py
 
 ```python
-  from itertools import cycle
-  # ascii_uppercase in a standard string in python with all letters in uppercase as a list.
-  from string import ascii_uppercase
-  # the ENV variable have links to the most important part of the application for scripting
-  from conf import ENV
-  colors = ['red','pink','orange','yellow','lightgreen','green','blue','lightblue','purple','orchid', 'black','grey','fuchsia']
-  # Using the cycle standard function, we create an infinite loop that yield all uppercase letter
-  letters = cycle(ascii_uppercase)
+from itertools import cycle
+# ascii_uppercase in a standard string in python with all letters in uppercase as a list.
+from string import ascii_uppercase
+# the ENV variable have links to the most important part of the application for scripting
+from conf import ENV
+colors = ['red','pink','orange','yellow','lightgreen','green','blue','lightblue','purple','orchid', 'black','grey','fuchsia']
+# Using the cycle standard function, we create an infinite loop that yield all uppercase letter
+letters = cycle(ascii_uppercase)
     
-  for color in colors: #looping on all colors definied above     
-
-    for value in range(1,13): #looping on value from 1 to 12
-        s = ENV['StackPart']() # create an empty stackpart
-        letter = letters.next() # gather the next letter
-        # Here, we setup the different value for our template
-        s.values = {'color': color, 'value': str(value), 'letter': letter }
-        #Set the template for this stackpart
-        s.template = '@tmp\\Rainbow.kv'
-        # Add the stackpart to the stack
-        ENV['stack'].add_part(s)
+for color in colors: #looping on all colors definied above     
+  for value in range(1,13): #looping on value from 1 to 12
+      s = ENV['StackPart']() # create an empty stackpart
+      letter = letters.next() # gather the next letter
+      # Here, we setup the different value for our template
+      s.values = {'color': color, 'value': str(value), 'letter': letter }
+      #Set the template for this stackpart
+      s.template = '@tmp\\Rainbow.kv'
+      # Add the stackpart to the stack
+      ENV['stack'].add_part(s)
 #Force a picture refresh
 ENV['stack'].refresh()
 
