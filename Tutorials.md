@@ -110,6 +110,9 @@ Pasted the following code into the scripts screen & execute to have the whole De
 If the loop are quite fast, there is a more lenghty loop to refresh ALL the pictures that takes some time.
 We assume that you have a folder name tmp in your GAMEPATH, containing the template defined above, saved as Rainbow.kv
 
+rainbow.py
+
+```python
     from itertools import cycle
     # ascii_uppercase in a standard string in python with all letters in uppercase as a list.
     from string import ascii_uppercase
@@ -132,3 +135,4 @@ We assume that you have a folder name tmp in your GAMEPATH, containing the templ
     #Force a picture refresh
     ENV['stack'].refresh()
 
+```
