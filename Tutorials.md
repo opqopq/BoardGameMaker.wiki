@@ -153,10 +153,11 @@ Results:
 
 5 of Heart :  
 
-![5 of heart](http://i.imgur.com/mVTbryP.png)  
+![5 of Heart](http://i.imgur.com/ecCTsWM.png)
 
 9 of Club:  
 
+![9 of club](http://i.imgur.com/phu04XB.png)
 
 
 ```
