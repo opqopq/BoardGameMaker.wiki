@@ -13,11 +13,13 @@ To do so, you'll have to:
 1. Create PDF
 
 ## Stack
-A _STACK_ is made of StackPart. Each StackPart points to either a picture path or a Template
+The main _STACK_ is made of StackParts. Each StackPart points to either a picture path or a Template
 When editing a StackPart in the Stack on Deck Screen, you can:
 * change the quantity of image of this stackpart
 * change whether this part should be considered front (recto) or back (verso)
 * when editing a template, you can change any values that have been considered writable by template designer
+
+Behind the scene, StackPart keeps track of their quantity, a template path if any, a picture path if any and all values that will modifiy the template when the templating engine will process the stackpart.
 
 ## Dual Printing
 
