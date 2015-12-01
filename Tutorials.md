@@ -15,6 +15,8 @@ As you can see, this template define the following fields that can be modified b
 * 'letter' for which a text can be set.
 * 'value' for which a text can be set. It will holds the numeric value of the card  
 
+Here a screenshoot of a page on the resulting PDF:  ![Page Result](http://i.imgur.com/9WI7hxF.png)
+
 
 Rainbow.kv:  
 
