@@ -19,7 +19,7 @@ This page contains a brief introduction to the software & several screencasts on
 1. [A Reference of the existing Fields that can be added to a template](Fields)
 1. [An On-going to do list](To-Do-List)
 1. [A Gallery of Examples Template](Templates)
-1. Some tutorials
+1. [Some tutorials](Tutorials)
 
 
 Currently, the tools is alpha software. It is mainly lacking the following:
