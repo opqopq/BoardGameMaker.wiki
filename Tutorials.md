@@ -14,8 +14,8 @@ As you can see, this template define the following fields that can be modified b
 * "color", for which a color can be set.
 * 'letter' for which a text can be set.
 * 'value' for which a text can be set. It will holds the numeric value of the card
-
-	<Rainbow@BGTemplate>: #Creation of a template called Rainbow. All template name should be uppercase and be followed by @BGTemplate
+        #Creation of a template called Rainbow. All template name should be uppercase and be followed by @BGTemplate
+	\<Rainbow@BGTemplate\>: 
 		bg_color: 1.00, 1.00, 1.00, 1.00  # Set background color of the templae to while
 
 		ColorField: #Bottom color field, named color
