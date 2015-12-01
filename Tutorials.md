@@ -149,6 +149,16 @@ ENV['stack'].refresh()
 Here we copy the template used in the screencast. 
 The only specfic feature of this template is the font_color of the central textfield, which change depending on the color on the card ('red' for heart & diamond, 'black' for spade & club) 
 
+Results:
+
+5 of Heart :  
+
+![5 of heart](http://i.imgur.com/mVTbryP.png)  
+
+9 of Club:  
+
+
+
 ```
  <Pcards@BGTemplate>:
 
