@@ -18,7 +18,8 @@ As you can see, this template define the following fields that can be modified b
 
 Rainbow.kv:  
 
-        #Creation of a template called Rainbow. All template name should be uppercase and be followed by @BGTemplate
+        #Creation of a template called Rainbow. 
+        # All template name should be uppercase and be followed by @BGTemplate
 	<Rainbow@BGTemplate>: 
 		bg_color: 1.00, 1.00, 1.00, 1.00  # Set background color of the templae to while
 
