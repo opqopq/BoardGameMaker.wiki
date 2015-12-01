@@ -160,24 +160,28 @@ Results:
 
 
 ```
- <Pcards@BGTemplate>:
-
-	BorderField:
-		border_color: 1.00, 1.00, 0.00, 1.00
-		border_width: 4
-		size_hint: (1.0, 1.0)
+<Pcards@BGTemplate>:
+	bg_color: 'white'
 
 	ImgChoiceField:
 		selection: "pique"
-		pos_hint: {'y': 0.11, 'x': 0.29}
 		id: color
+		pos_hint: {'y': 0.11, 'x': 0.29}
 		choices: {'pique': 'BGM Examples\\Template\\pique.png', 'carreau': 'BGM Examples\\Template\\carreau.png', 'trefle': 'BGM Examples\\Template\\trefle.png', 'coeur': 'BGM Examples\\Template\\coeur.png'}
 
 	TextField:
 		id: rank
+		color: 0.00, 0.00, 0.00, 1
 		autofit: True
 		pos_hint: {'y': 0.52, 'x': 0.29}
 		halign: "center"
 		multiline: False
 		font_color: 'red' if color.selection in ('coeur','carreau') else 'black'
+
+	BorderField:
+		line_color: rank.color
+		size_hint: (1.0, 1.0)
+		line_width: 5
+		fg_color: 0,0,0,0
+		corner_radius: 4
 ```
