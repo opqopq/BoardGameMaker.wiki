@@ -72,6 +72,10 @@ http://screencast.com/t/zHagyXSOBF
 
 In here, we will edit the template file (KV file) in order to make sure that the text color match the color of the card
 
+* [Lesson 7: Creating a Pocket Mode Page](http://screencast.com/t/I0qFU6SDXpr)
+
+In here, using the Pocketer Script, we will create a pocket mode page made with 8 StackParts. 
+
 ## Main Issues:
 
 The software is hardly packaged at all.
